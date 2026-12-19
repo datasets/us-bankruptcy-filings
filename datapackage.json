@@ -1,0 +1,196 @@
+{
+  "name": "us-bankruptcy-filings",
+  "title": "US Bankruptcy Filings per Year since 2001",
+  "description": "US bankruptcy filings have risen for three years, from 388,000 in 2022 to 574,000 in 2025, but are still about a quarter of the 2.1 million filed in 2005, before the law was tightened. Bankruptcy cases filed in US courts each calendar year since 2001, business and personal, by chapter, from the Administrative Office of the US Courts. Checked monthly; new figures each year.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "US bankruptcy filings by year",
+    "personal bankruptcy statistics",
+    "business bankruptcies US",
+    "chapter 7 chapter 13 filings",
+    "chapter 11 filings by year",
+    "bankruptcy filings 2025",
+    "BAPCPA 2005 bankruptcy spike",
+    "US Courts Table F-2",
+    "consumer bankruptcies",
+    "bankruptcy trends United States",
+    "nonbusiness bankruptcy",
+    "financial distress indicator"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain in the United States: a work of the Administrative Office of the US Courts (17 U.S.C. 105)",
+      "path": "https://www.law.cornell.edu/uscode/text/17/105"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Administrative Office of the US Courts, Table F-2: U.S. Bankruptcy Courts, Business and Nonbusiness Cases Commenced, by Chapter, 12-month periods ending 31 December",
+      "path": "https://www.uscourts.gov/data-news/data-tables/2025/12/31/bankruptcy-filings/f-2"
+    },
+    {
+      "title": "US Courts bankruptcy statistics",
+      "path": "https://www.uscourts.gov/data-news/reports/statistical-reports/bankruptcy-filings-statistics"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 400,
+    "gate": {
+      "resources": {
+        "bankruptcy-filings": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 25
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "path": "data/bankruptcy-filings.csv",
+      "name": "bankruptcy-filings",
+      "title": "Bankruptcy cases filed in US courts per calendar year, by type and chapter",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year (12 months ending 31 December)."
+          },
+          {
+            "name": "total",
+            "type": "integer",
+            "description": "All bankruptcy cases filed."
+          },
+          {
+            "name": "business",
+            "type": "integer",
+            "description": "Cases where the debts are predominantly business debts."
+          },
+          {
+            "name": "nonbusiness",
+            "type": "integer",
+            "description": "Cases where the debts are predominantly consumer debts (personal bankruptcies)."
+          },
+          {
+            "name": "chapter_7",
+            "type": "integer",
+            "description": "Chapter 7 (liquidation) cases."
+          },
+          {
+            "name": "chapter_11",
+            "type": "integer",
+            "description": "Chapter 11 (reorganisation) cases."
+          },
+          {
+            "name": "chapter_13",
+            "type": "integer",
+            "description": "Chapter 13 (repayment plan for individuals) cases."
+          },
+          {
+            "name": "chapter_12_or_other",
+            "type": "integer",
+            "description": "Chapter 12 (family farmers and fishermen) to 2017; from 2018 all other chapters (9, 12, 15 and others)."
+          },
+          {
+            "name": "business_chapter_7",
+            "type": "integer",
+            "description": "Business chapter 7 cases."
+          },
+          {
+            "name": "business_chapter_11",
+            "type": "integer",
+            "description": "Business chapter 11 cases."
+          },
+          {
+            "name": "business_chapter_13",
+            "type": "integer",
+            "description": "Business chapter 13 cases."
+          },
+          {
+            "name": "business_chapter_12_or_other",
+            "type": "integer",
+            "description": "Business chapter 12 cases to 2017; other chapters from 2018."
+          },
+          {
+            "name": "nonbusiness_chapter_7",
+            "type": "integer",
+            "description": "Nonbusiness chapter 7 cases."
+          },
+          {
+            "name": "nonbusiness_chapter_11",
+            "type": "integer",
+            "description": "Nonbusiness chapter 11 cases."
+          },
+          {
+            "name": "nonbusiness_chapter_13",
+            "type": "integer",
+            "description": "Nonbusiness chapter 13 cases."
+          },
+          {
+            "name": "other_is_chapter_12_only",
+            "type": "boolean",
+            "description": "True where chapter_12_or_other is chapter 12 only (the older table layout)."
+          },
+          {
+            "name": "not_in_chapter_columns",
+            "type": "integer",
+            "description": "Cases in the total but in no chapter column (chapters 9 and 15 and Section 304 in the older layout; 0 from the newer layout). The older layout also has no nonbusiness chapter 12 column."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "filings-per-year",
+      "title": "US bankruptcies have risen for three years but are a quarter of their 2005 peak",
+      "description": "Bankruptcy cases filed in US courts each calendar year, 2001 to 2025. 2.1 million in 2005, as people rushed to file before a stricter law took effect in October; 1.6 million in 2010 after the financial crisis; 388,000 in 2022; 574,000 in 2025.",
+      "resourceName": "bankruptcy-filings",
+      "specType": "plot",
+      "spec": {
+        "height": 340,
+        "marginLeft": 55,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "Cases filed per year",
+          "tickFormat": "~s",
+          "domain": [
+            0,
+            2200000
+          ]
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "total",
+            "stroke": "#111827"
+          },
+          {
+            "type": "dot",
+            "x": "year",
+            "y": "total",
+            "fill": "#111827",
+            "r": 3
+          }
+        ]
+      }
+    }
+  ]
+}
