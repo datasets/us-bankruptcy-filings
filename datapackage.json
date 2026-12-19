@@ -181,13 +181,6 @@
             "x": "year",
             "y": "total",
             "stroke": "#111827"
-          },
-          {
-            "type": "dot",
-            "x": "year",
-            "y": "total",
-            "fill": "#111827",
-            "r": 3
           }
         ]
       }
